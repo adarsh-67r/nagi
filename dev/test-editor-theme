@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Self-test for lib/editor-theme.sh's settings.json edit. No editor needed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source lib/editor-theme.sh
+t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+ok() { echo "ok: $1"; }
+
+# 1. existing theme line in JSONC: only that value changes, comments and trailing comma survive
+cat > "$t/a.json" <<'EOF'
+{
+    // my settings
+    "editor.fontSize": 14,
+    "workbench.colorTheme": "Tokyo Night",
+    "workbench.iconTheme": "catppuccin-mocha",
+}
+EOF
+cp "$t/a.json" "$t/a.orig"
+set_color_theme "$t/a.json"
+[[ $(diff "$t/a.orig" "$t/a.json" | grep -c '^[<>]') == 2 ]]
+grep -q '"workbench.colorTheme": "Nagi",' "$t/a.json"
+grep -q '// my settings' "$t/a.json"
+ok "replaces only the theme value"
+
+# 2. settings without a theme key: inserted after the brace, rest untouched
+printf '{\n    "editor.fontSize": 14\n}\n' > "$t/b.json"
+set_color_theme "$t/b.json"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d=={"workbench.colorTheme":"Nagi","editor.fontSize":14}, d' "$t/b.json"
+ok "inserts the key when missing"
+
+# 3. no settings file: created
+set_color_theme "$t/new/User/settings.json"
+python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))=={"workbench.colorTheme":"Nagi"}' "$t/new/User/settings.json"
+ok "creates settings.json"
+
+# 4. running twice changes nothing more
+cp "$t/a.json" "$t/a.once"; set_color_theme "$t/a.json"; cmp -s "$t/a.once" "$t/a.json"
+ok "idempotent"

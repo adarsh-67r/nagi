@@ -1,0 +1,3 @@
+antigravity-ide
+localsend-bin
+opencode-beta

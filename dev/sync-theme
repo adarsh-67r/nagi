@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Copy the generated Nagi theme files from a nagi-theme checkout into this repo.
+#   dev/sync-theme [path]   (default: ~/nagi-theme)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+src=${1:-$HOME/nagi-theme}
+python3 "$src/build.py" --check || { echo "nagi-theme has stale generated files; run build.py there first"; exit 1; }
+
+cp "$src/ports/cosmic/Nagi.ron" "$src/ports/cosmic-term/nagi-term.ron" themes/cosmic/
+mkdir -p themes/vscode/themes
+cp "$src/ports/vscode/"{package.json,README.md,pack.py} themes/vscode/
+cp "$src/ports/vscode/themes/nagi-color-theme.json" themes/vscode/themes/
+
+# Shell colors live inside nagi's own configs: swap just the color block.
+python3 - "$src" <<'EOF'
+import re, sys
+from pathlib import Path
+src = Path(sys.argv[1])
+
+fish = Path("dotfiles/shell/.config/fish/config.fish")
+lines = [l for l in (src / "ports/fish/nagi.fish").read_text().splitlines() if l.startswith("set ")]
+block = "".join(f"    {l}\n" for l in lines)
+text, n = re.subn(r"(?:    set -g fish_(?:pager_)?color_\S+ .*\n)+", lambda _: block, fish.read_text(), count=1)
+assert n == 1, "fish color block not found in config.fish"
+fish.write_text(text)
+
+star = Path("dotfiles/shell/.config/starship.toml")
+pal = (src / "ports/starship/palette.toml").read_text()
+pal = pal[pal.index("[palettes.nagi]"):]
+text, n = re.subn(r"\[palettes\.nagi\]\n(?:[^\[\n].*\n)*\n*", lambda _: pal.rstrip() + "\n\n", star.read_text(), count=1)
+assert n == 1, "[palettes.nagi] not found in starship.toml"
+star.write_text(text)
+EOF
+echo "Synced from $src. Review with: git diff"
