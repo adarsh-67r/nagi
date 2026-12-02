@@ -325,7 +325,7 @@
         accent_purple: "#D6BEE4FF",
         accent_pink: "#FF9CB1FF",
         accent_red: "#FFB4ABFF",
-        accent_orange: "#FFAD00FF",
+        accent_orange: "#F0B08AFF",
         accent_yellow: "#E8C98AFF",
         accent_green: "#9FD3B0FF",
         accent_warm_grey: "#CABAB4FF",
@@ -401,7 +401,7 @@
         style: Normal,
     ),
     mono_font: (
-        family: "Noto Sans Mono",
+        family: "JetBrainsMono Nerd Font Mono",
         weight: Normal,
         stretch: Normal,
         style: Normal,

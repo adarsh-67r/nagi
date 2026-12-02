@@ -20,6 +20,7 @@ btop
 btrfs-assistant
 btrfs-progs
 cachyos-drm-awaiter
+cachyos-fish-config
 cachyos-hello
 cachyos-hooks
 cachyos-kernel-manager
@@ -37,13 +38,14 @@ chaotic-mirrorlist
 chatgpt-bin
 chwd
 cloudflare-warp-bin
-cosmic-app-library
 cosmic-applets
+cosmic-app-library
 cosmic-bg
 cosmic-comp
 cosmic-files
 cosmic-greeter
 cosmic-icon-theme
+cosmic-initial-setup
 cosmic-launcher
 cosmic-monitor
 cosmic-notifications
@@ -96,9 +98,9 @@ gnome-keyring
 gst-libav
 gst-plugin-dav1d
 gst-plugin-pipewire
-gst-plugin-va
 gst-plugins-bad
 gst-plugins-ugly
+gst-plugin-va
 gtk4-layer-shell
 gum
 gvfs-mtp
@@ -177,10 +179,10 @@ reflector
 ripgrep
 rsync
 rust
-s-nail
 sg3_utils
 shelly
 smartmontools
+s-nail
 snap-pac
 snapper
 sof-firmware

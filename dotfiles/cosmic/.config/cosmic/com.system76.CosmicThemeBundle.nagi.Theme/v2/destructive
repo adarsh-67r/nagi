@@ -8,7 +8,7 @@
     divider: "#000000FF",
     on: "#000000FF",
     disabled: "#FFB4ABFF",
-    on_disabled: "#805A56FF",
+    on_disabled: "#805A55FF",
     border: "#FFB4ABFF",
     disabled_border: "#FFB4AB80",
 )

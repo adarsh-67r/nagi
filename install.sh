@@ -11,7 +11,7 @@ source lib/ui.sh
 source lib/editor-theme.sh
 
 # Dotfiles, relative to $HOME, saved under dotfiles/<group>/. Never add anything holding tokens/keys.
-SHELL_FILES=(.config/fish/config.fish .config/starship.toml .config/fastfetch .config/bat)
+SHELL_FILES=(.config/fish/config.fish .config/starship.toml .config/fastfetch .config/bat .config/eza)
 # Desktop-wide: Qt on Wayland, font rendering. GTK theming is COSMIC's own.
 DESKTOP_FILES=(.config/environment.d/95-qt.conf .config/fontconfig)
 # COSMIC: theme, panel/dock, compositor, shortcuts, fonts, terminal.
