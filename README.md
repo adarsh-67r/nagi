@@ -162,7 +162,7 @@ Anything machine-specific goes in `~/.config/fish/user.fish`. It loads last and 
 
 The whole desktop is tuned to the snow one. Nagi is a COSMIC theme pulled from it: navy from the night sky, ice blue `#a2c9fd` from the snow light, scarf red for errors. It's frosted, with round corners, and COSMIC also applies it to GTK apps. COSMIC Terminal gets a matching color scheme.
 
-Both live in `themes/cosmic/`. Import `Nagi.ron` in **Settings → Desktop → Appearance**, and `nagi-term.ron` in COSMIC Terminal's settings, if you ever want them back after a change. VS Code and Antigravity get the matching Nagi theme from the installer.
+Both live in `themes/cosmic/`. Import `Nagi.ron` in **Settings → Desktop → Appearance**, and `nagi-term.ron` in COSMIC Terminal's settings, if you ever want them back after a change. VS Code and Antigravity get the matching Nagi theme from their extension stores (the installer does this).
 
 The colors come from **[nagi-theme](https://github.com/adarsh-67r/nagi-theme)**, the standalone Nagi color scheme with ports for other apps.
 
@@ -225,7 +225,7 @@ nagi/
 │   ├── desktop/          Qt on Wayland, fontconfig
 │   ├── cosmic/           COSMIC settings: theme, panel, dock, shortcuts, fonts, terminal
 │   └── apps/             btop, htop, default apps, browser Wayland flags, npm, Bluetooth audio
-├── themes/               Nagi theme files from nagi-theme: cosmic/ (desktop + terminal), vscode/
+├── themes/               Nagi theme files from nagi-theme: cosmic/ (desktop + terminal)
 ├── system/               /etc configs: zram, snapper
 ├── hardware/omen-8bcd/   HP OMEN 16 fix (applied only on that board)
 ├── scripts/              upd, nagi-update

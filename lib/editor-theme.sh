@@ -1,6 +1,6 @@
 # shellcheck shell=bash
-# Nagi color theme for VS Code and its forks (Antigravity). The theme lives in themes/vscode,
-# synced from the nagi-theme repo by dev/sync-theme.
+# Nagi color theme for VS Code and its forks (Antigravity), installed from the stores:
+# VS Code Marketplace and Open VSX both publish it as adarsh-67r.nagi-theme.
 
 # set_color_theme <settings.json>: point workbench.colorTheme at Nagi. settings.json is JSONC
 # (comments, trailing commas), so only the one line is touched; the file is never re-serialized.
@@ -17,16 +17,15 @@ set_color_theme() {
   fi
 }
 
-# setup_editor_theme [themes/vscode dir]: install the theme into every editor that is present.
+# setup_editor_theme: install the theme into every editor that is present.
 setup_editor_theme() {
-  local src=${1:-themes/vscode} vsix cli settings
-  vsix=$(mktemp -d)/nagi-theme.vsix
-  python3 "$src/pack.py" "$vsix" >/dev/null
+  local cli settings
   for cli in code:Code antigravity-ide:"Antigravity IDE"; do
     command -v "${cli%%:*}" >/dev/null || continue
-    "${cli%%:*}" --install-extension "$vsix" --force >/dev/null 2>&1 || { echo "skip: ${cli%%:*} could not install the Nagi theme"; continue; }
+    "${cli%%:*}" --install-extension adarsh-67r.nagi-theme >/dev/null 2>&1 || { echo "skip: ${cli%%:*} could not install the Nagi theme"; continue; }
+    # Older nagi installs side-loaded a local build under this id; drop it so Nagi isn't listed twice.
+    "${cli%%:*}" --uninstall-extension nagi.nagi-theme >/dev/null 2>&1 || true
     settings=~/.config/"${cli#*:}"/User/settings.json
     set_color_theme "$settings"
   done
-  rm -rf "$(dirname "$vsix")"
 }
