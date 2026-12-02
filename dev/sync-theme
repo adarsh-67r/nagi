@@ -7,6 +7,9 @@ src=${1:-$HOME/nagi-theme}
 python3 "$src/build.py" --check || { echo "nagi-theme has stale generated files; run build.py there first"; exit 1; }
 
 cp "$src/ports/cosmic/Nagi.ron" "$src/ports/cosmic-term/nagi-term.ron" themes/cosmic/
+cp "$src/ports/btop/nagi.theme" dotfiles/apps/.config/btop/themes/
+cp "$src/ports/bat/Nagi.tmTheme" dotfiles/shell/.config/bat/themes/
+cp "$src/ports/eza/theme.yml" dotfiles/shell/.config/eza/
 
 # Shell colors live inside nagi's own configs: swap just the color block.
 python3 - "$src" <<'EOF'
