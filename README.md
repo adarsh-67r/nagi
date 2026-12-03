@@ -162,7 +162,7 @@ Anything machine-specific goes in `~/.config/fish/user.fish`. It loads last and 
 
 The whole desktop is tuned to the snow one. Nagi is a COSMIC theme pulled from it: navy from the night sky, ice blue `#a2c9fd` from the snow light, scarf red for errors. It's frosted, with round corners, and COSMIC also applies it to GTK apps. COSMIC Terminal gets a matching color scheme.
 
-Both live in `themes/cosmic/`. Import `Nagi.ron` in **Settings → Desktop → Appearance**, and `nagi-term.ron` in COSMIC Terminal's settings, if you ever want them back after a change. VS Code and Antigravity get the matching Nagi theme from their extension stores (the installer does this).
+Both live in `themes/cosmic/`. Import `Nagi.ron` in **Settings → Desktop → Appearance**, and `nagi-term.ron` in COSMIC Terminal's settings, if you ever want them back after a change. VS Code and Antigravity get the matching Nagi theme from their extension stores (the installer does this). Zed gets Nagi and Nagi Asa in `~/.config/zed/themes`; pick one with `theme selector: toggle`.
 
 The colors come from **[nagi-theme](https://github.com/adarsh-67r/nagi-theme)**, the standalone Nagi color scheme with ports for other apps.
 
