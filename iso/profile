@@ -16,7 +16,7 @@ LEAVE_OUT=(
 )
 # Only needed live: booting, and running on any hardware.
 LIVE_ONLY=(mkinitcpio-archiso syslinux intel-ucode linux-firmware linux-firmware-marvell
-  mesa vulkan-radeon vulkan-intel vulkan-nouveau pipewire-jack)
+  arch-install-scripts mesa vulkan-radeon vulkan-intel vulkan-nouveau pipewire-jack)
 
 cp -a iso/airootfs iso/efiboot iso/syslinux iso/profiledef.sh iso/pacman.conf "$out"
 cp iso/pacman.conf "$out/airootfs/etc/pacman.conf"
@@ -29,6 +29,14 @@ cp iso/pacman.conf "$out/airootfs/etc/pacman.conf"
 } | sort -u > "$out/packages.x86_64"
 
 copy_dotfiles "$out/airootfs/home/live" /home/live
+
+# The installer and what it puts on the disk. iso/build adds the packages for offline installs.
+share=$out/airootfs/usr/share
+mkdir -p "$share/nagi/assets" "$share/applications"
+cp -r installer lib dotfiles wallpapers system hardware scripts "$share/nagi"
+cp assets/logo-small.png "$share/nagi/assets"
+mv "$share/nagi/installer/nagi-install.desktop" "$share/applications"
+sed -i 's/^\[$/[\n    "nagi-install",/' "$out/airootfs/home/live/.config/cosmic/com.system76.CosmicAppList/v1/favorites"
 
 # enable <unit> <target>: what `systemctl enable` would link; the units aren't installed yet.
 units=$out/airootfs/etc/systemd/system

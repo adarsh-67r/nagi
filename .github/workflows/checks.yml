@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Ubuntu runners ship shellcheck.
-      - run: shellcheck -x install.sh setup.sh lib/*.sh scripts/* dev/* iso/profile iso/build iso/test iso/profiledef.sh
+      - run: shellcheck -x install.sh setup.sh lib/*.sh installer/*.sh scripts/* dev/* iso/profile iso/build iso/test iso/profiledef.sh
         shell: bash
       - run: dev/test-editor-theme
         shell: bash

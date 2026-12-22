@@ -27,5 +27,11 @@ pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring
   'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 
 iso/profile /tmp/profile
+# Packages only an installed system gets (see LEAVE_OUT in iso/profile), so the installer works offline.
+offline=/tmp/profile/airootfs/usr/share/nagi/offline
+mkdir "$offline"
+pacman --config iso/pacman.conf -Sy
+pacman --config iso/pacman.conf -Swdd --noconfirm --cachedir "$offline" \
+  limine-mkinitcpio-hook limine-snapper-sync snap-pac cachyos-snapper-support libnotify
 mkarchiso -v -w /tmp/work -o iso/out /tmp/profile
 ls -lh iso/out

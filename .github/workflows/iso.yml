@@ -18,20 +18,20 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
       - name: Build
         run: docker run --rm --privileged -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
-      - name: Boot it with UEFI and BIOS
+      - name: Boot it, install it, boot the result
         run: |
           docker run --rm --device /dev/kvm -v "$PWD:/nagi" -w /nagi archlinux:latest bash -c '
             pacman -Syu --noconfirm qemu-base qemu-hw-display-virtio-vga edk2-ovmf
             result=0
-            for firmware in uefi bios; do iso/test iso/out/*.iso $firmware iso/out/$firmware || result=1; done
+            for t in uefi bios install; do echo "::group::$t"; iso/test iso/out/*.iso $t iso/out/$t || { result=1; echo "FAILED: $t"; }; echo "::endgroup::"; done
             exit $result'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: boot-tests
           path: |
-            iso/out/*/screen.png
-            iso/out/*/serial.log
+            iso/out/*/*.png
+            iso/out/*/*.log
       - uses: actions/upload-artifact@v4
         with:
           name: nagi-iso

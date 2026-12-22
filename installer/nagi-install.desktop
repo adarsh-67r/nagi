@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install nagi
+Comment=Install nagi on this computer
+Exec=cosmic-term -- bash /usr/share/nagi/installer/menu.sh
+Icon=system-software-install
+Categories=System;
