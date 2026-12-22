@@ -88,7 +88,7 @@
     <circle cx="360" cy="196" r="5" fill="#a2c6f5"/>
     <text x="378" y="203" font-size="21" fill="#a2c6f5" font-weight="700">shell</text>
     <text x="530" y="203" font-size="21" fill="#a2c9fd">&gt;</text>
-    <text x="562" y="203" font-size="21" fill="#e1e2e8">fish · starship · zoxide · mise</text>
+    <text x="562" y="203" font-size="21" fill="#e1e2e8">zsh · starship · zoxide · mise</text>
     <circle cx="360" cy="227" r="5" fill="#aacbf7"/>
     <text x="378" y="234" font-size="21" fill="#aacbf7" font-weight="700">terminal</text>
     <text x="530" y="234" font-size="21" fill="#a2c9fd">&gt;</text>

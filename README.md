@@ -51,7 +51,7 @@ This README explains things for him.</i></p>
 
 <div align="center">
 
-<img src="assets/glance.svg" alt="os: Arch Linux + CachyOS repos · desktop: COSMIC · theme: Nagi · shell: fish + starship · terminal: COSMIC Terminal · login: cosmic-greeter · boot: Limine · snapshots: Snapper · gpu: chwd · packages: paru + chaotic-aur" width="100%">
+<img src="assets/glance.svg" alt="os: Arch Linux + CachyOS repos · desktop: COSMIC · theme: Nagi · shell: zsh + starship · terminal: COSMIC Terminal · login: cosmic-greeter · boot: Limine · snapshots: Snapper · gpu: chwd · packages: paru + chaotic-aur" width="100%">
 
 </div>
 
@@ -139,16 +139,19 @@ The full list, and where to change any of it, is in **Settings → Keyboard → 
 ## 伍ノ型 · Shell
 <sub>干天の慈雨 · Blessed Rain After the Drought</sub>
 
-fish, set up the way you'd want it on day one:
+zsh, set up the way you'd want it on day one:
 
 - **starship** prompt: floating pills for the folder, git branch and command time, ending in a 凪 that turns red when a command fails
 - **zoxide** behind `cd`: `cd nagi` jumps there from anywhere once you've been there
 - **fzf**: `Ctrl` `R` searches history, `Ctrl` `T` finds files, `Alt` `C` jumps into a folder
 - **eza** for `ls`, `la`, `lt`, **bat** for `cat`, **mise** for per-project tool versions
-- `!!` repeats the last command, and the pacman shortcuts carry over: `install`, `remove`, `search`, `pget`
+- **yazi** for files: `y` opens it, and quitting leaves you in the folder you were looking at
+- **lazygit** for Git: `lg` shows changes, commits and pushes from one screen
+- **As you type**: commands are colored, and the rest is suggested from your history (`→` accepts it). `Tab` opens a searchable list, `↑` finds what you've already started typing
+- `Esc` `Esc` puts `sudo` in front, `!!` repeats the last command, and pacman has shortcuts: `install`, `remove`, `search`, `pget`
 - **fastfetch** on every new terminal, in the same ice blue
 
-Anything machine-specific goes in `~/.config/fish/user.fish`. It loads last and nagi never touches it.
+Anything machine-specific goes in `~/.config/zsh/user.zsh`. It loads last and nagi never touches it.
 
 <br>
 
@@ -184,7 +187,7 @@ Changed something on your machine and want it in the repo? Save it, then push:
 cd ~/nagi
 ./install.sh save
 git diff
-git commit -am "update" && git push
+git add -A && git commit -m "update" && git push
 ```
 
 <br>
@@ -200,7 +203,7 @@ git commit -am "update" && git push
 2. Adds chaotic-aur, the CachyOS repos (via CachyOS's own script) and multilib
 3. Opens the setup menu (apps, kernel, downloads, WARP), then logs everything to `~/nagi-install.log`
 4. Installs everything in `packages/`, COSMIC included, then runs `chwd` for your GPU drivers
-5. Makes fish your login shell
+5. Makes zsh your login shell
 6. Sets up Snapper and snap-pac, so every update is snapshotted
 7. Copies dotfiles, COSMIC settings, wallpapers, scripts and system configs into place
 8. Hands booting to limine-mkinitcpio-hook and limine-snapper-sync, so every kernel and snapshot is in the Limine menu
@@ -221,10 +224,10 @@ nagi/
 ├── archinstall.json      the base-system preset
 ├── packages/             pacman.txt, aur.txt, apps.txt (the installer's app menu)
 ├── dotfiles/
-│   ├── shell/            fish, starship, fastfetch, bat
+│   ├── shell/            zsh, starship, fastfetch, bat, yazi, lazygit
 │   ├── desktop/          Qt on Wayland, fontconfig
 │   ├── cosmic/           COSMIC settings: theme, panel, dock, shortcuts, fonts, terminal
-│   └── apps/             btop, htop, default apps, browser Wayland flags, npm, Bluetooth audio
+│   └── apps/             Neovim, btop, htop, default apps, browser Wayland flags, npm, Bluetooth audio
 ├── themes/               Nagi theme files from nagi-theme: cosmic/ (desktop + terminal)
 ├── system/               /etc configs: zram, snapper
 ├── hardware/omen-8bcd/   HP OMEN 16 fix (applied only on that board)
@@ -258,7 +261,7 @@ nagi is my setup, but it adapts. Fork it, clone your fork to `~/nagi`, and chang
 | To change | Do this |
 |---|---|
 | Apps in the installer menu | Edit `packages/apps.txt`: one `Category\|Label\|packages` line per app |
-| Your packages | Install or remove them as usual, then `./install.sh save` writes them to `packages/` |
+| Your packages | Edit the lists in `packages/`. `./install.sh save` tells you what's installed but not listed |
 | Configs | Change them live, then `./install.sh save` copies them into `dotfiles/` |
 | Wallpapers | Drop images into `wallpapers/`, set one in COSMIC, then `./install.sh save` |
 | Theme | Change it in **Settings → Desktop → Appearance**, then `./install.sh save`. Palette changes belong in [nagi-theme](https://github.com/adarsh-67r/nagi-theme); pull them in with `dev/sync-theme` |
@@ -277,7 +280,8 @@ nagi stands on other people's work:
 - [archinstall](https://github.com/archlinux/archinstall) and [Chaotic-AUR](https://aur.chaotic.cx)
 - [gum](https://github.com/charmbracelet/gum): the installer menus
 - [starship](https://starship.rs), [zoxide](https://github.com/ajeetdsouza/zoxide), [fzf](https://github.com/junegunn/fzf) and [fastfetch](https://github.com/fastfetch-cli/fastfetch)
-- [ryoku](https://github.com/ryoku-dev/ryoku): nagi's fish, prompt and fastfetch setups are modeled on ryoku's (written fresh, not copied)
+- [yazi plugins](https://github.com/yazi-rs/plugins): `git` and `full-border`, shipped as they are (MIT)
+- [ryoku](https://github.com/ryoku-dev/ryoku): nagi's shell, prompt and fastfetch setups are modeled on ryoku's (written fresh, not copied)
 - Giyu Tomioka is from *Demon Slayer* by Koyoharu Gotouge. The wallpapers are fan art; all credit to their artists
 
 <br>
