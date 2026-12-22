@@ -1,0 +1,4 @@
+# Nagi or Nagi Asa, to match the terminal's background.
+[flavor]
+dark = "nagi"
+light = "nagi-asa"

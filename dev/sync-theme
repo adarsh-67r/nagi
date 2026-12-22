@@ -13,19 +13,31 @@ cp "$src/ports/eza/theme.yml" dotfiles/shell/.config/eza/
 mkdir -p dotfiles/apps/.config/zed/themes && cp "$src"/ports/zed/themes/*.json dotfiles/apps/.config/zed/themes/
 mkdir -p dotfiles/apps/.config/opencode/themes && cp "$src"/ports/opencode/*.json dotfiles/apps/.config/opencode/themes/
 mkdir -p dotfiles/apps/.config/micro/colorschemes && cp "$src"/ports/micro/*.micro dotfiles/apps/.config/micro/colorschemes/
+mkdir -p dotfiles/shell/.config/zsh dotfiles/apps/.config/nvim/colors
+cp "$src/ports/zsh/nagi.zsh" dotfiles/shell/.config/zsh/nagi.zsh
+cp "$src/ports/fzf/nagi.sh" dotfiles/shell/.config/zsh/fzf.zsh
+cp "$src"/ports/nvim/colors/*.lua dotfiles/apps/.config/nvim/colors/
+for v in nagi:Nagi nagi-asa:Nagi-Asa; do
+  flavor=dotfiles/shell/.config/yazi/flavors/${v%%:*}.yazi
+  mkdir -p "$flavor"
+  cp "$src/ports/yazi/${v%%:*}.toml" "$flavor/flavor.toml"
+  cp "$src/ports/bat/${v#*:}.tmTheme" "$flavor/tmtheme.xml"
+done
+# lazygit takes both variants in one file and picks by the terminal's background.
+mkdir -p dotfiles/shell/.config/lazygit
+{
+  echo '# Nagi colors, written by dev/sync-theme.'
+  echo 'gui:'
+  echo '  nerdFontsVersion: "3"'
+  sed -n 's/^  theme:/  darkTheme:/; /^  /p' "$src/ports/lazygit/nagi.yml"
+  sed -n 's/^  theme:/  lightTheme:/; /^  /p' "$src/ports/lazygit/nagi-asa.yml"
+} > dotfiles/shell/.config/lazygit/config.yml
 
-# Shell colors live inside nagi's own configs: swap just the color block.
+# starship's palette lives inside nagi's own config: swap just that block.
 python3 - "$src" <<'EOF'
 import re, sys
 from pathlib import Path
 src = Path(sys.argv[1])
-
-fish = Path("dotfiles/shell/.config/fish/config.fish")
-lines = [l for l in (src / "ports/fish/nagi.fish").read_text().splitlines() if l.startswith("set ")]
-block = "".join(f"    {l}\n" for l in lines)
-text, n = re.subn(r"(?:    set -g fish_(?:pager_)?color_\S+ .*\n)+", lambda _: block, fish.read_text(), count=1)
-assert n == 1, "fish color block not found in config.fish"
-fish.write_text(text)
 
 star = Path("dotfiles/shell/.config/starship.toml")
 pal = (src / "ports/starship/palette.toml").read_text()

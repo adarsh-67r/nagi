@@ -1,0 +1,61 @@
+# Nagi colors, written by dev/sync-theme.
+gui:
+  nerdFontsVersion: "3"
+  darkTheme:
+    activeBorderColor:
+      - "#a2c9fd"
+      - bold
+    inactiveBorderColor:
+      - "#5f6773"
+    searchingActiveBorderColor:
+      - "#e8c98a"
+      - bold
+    optionsTextColor:
+      - "#8d9199"
+    selectedLineBgColor:
+      - "#1c2633"
+    inactiveViewSelectedLineBgColor:
+      - "#141c26"
+    cherryPickedCommitFgColor:
+      - "#0a131d"
+    cherryPickedCommitBgColor:
+      - "#7fc4c0"
+    markedBaseCommitFgColor:
+      - "#0a131d"
+    markedBaseCommitBgColor:
+      - "#e8c98a"
+    unstagedChangesColor:
+      - "#e8c98a"
+    defaultFgColor:
+      - "#e1e2e8"
+    authorColors:
+      "*": "#bbc7db"
+  lightTheme:
+    activeBorderColor:
+      - "#205397"
+      - bold
+    inactiveBorderColor:
+      - "#5b5f67"
+    searchingActiveBorderColor:
+      - "#6b4e15"
+      - bold
+    optionsTextColor:
+      - "#51545b"
+    selectedLineBgColor:
+      - "#d4dbe5"
+    inactiveViewSelectedLineBgColor:
+      - "#e1e6ee"
+    cherryPickedCommitFgColor:
+      - "#f4f6fa"
+    cherryPickedCommitBgColor:
+      - "#2a5a57"
+    markedBaseCommitFgColor:
+      - "#f4f6fa"
+    markedBaseCommitBgColor:
+      - "#6b4e15"
+    unstagedChangesColor:
+      - "#6b4e15"
+    defaultFgColor:
+      - "#141c26"
+    authorColors:
+      "*": "#3c547c"

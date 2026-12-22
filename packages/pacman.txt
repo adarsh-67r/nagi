@@ -4,7 +4,6 @@ alsa-plugins
 alsa-utils
 amd-ucode
 android-studio
-awesome-terminal-fonts
 base
 base-devel
 bash-completion
@@ -20,7 +19,6 @@ btop
 btrfs-assistant
 btrfs-progs
 cachyos-drm-awaiter
-cachyos-fish-config
 cachyos-hello
 cachyos-hooks
 cachyos-kernel-manager
@@ -86,14 +84,13 @@ f2fs-tools
 fastfetch
 fd
 ffmpegthumbnailer
-fish
 freedownloadmanager
 fsarchiver
 fwupd
 fzf
+fzf-tab-git
 git
 github-cli
-glances
 gnome-keyring
 gst-libav
 gst-plugin-dav1d
@@ -112,6 +109,7 @@ inetutils
 iwd
 jdk21-openjdk
 jfsutils
+lazygit
 less
 libadwaita
 libdvdcss
@@ -144,12 +142,11 @@ mise
 mkinitcpio
 modemmanager
 mtools
-netctl
+neovim
 networkmanager
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
-notification-daemon
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
@@ -192,6 +189,7 @@ sudo
 switcheroo-control
 sysfsutils
 texinfo
+tree-sitter-cli
 ttf-bitstream-vera
 ttf-dejavu
 ttf-fira-code
@@ -205,7 +203,6 @@ unzip
 upower
 usb_modeswitch
 usbutils
-vim
 visual-studio-code-bin
 vlc
 vlc-plugins-all
@@ -213,6 +210,7 @@ vulkan-icd-loader
 wget
 which
 wireplumber
+wl-clipboard
 wpa_supplicant
 xdg-desktop-portal-cosmic
 xdg-desktop-portal-gtk
@@ -220,6 +218,11 @@ xdg-user-dirs
 xfsprogs
 xl2tpd
 xorg-xwayland
+yazi
 zed
 zoxide
 zram-generator
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting

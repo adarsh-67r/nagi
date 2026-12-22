@@ -1,0 +1,122 @@
+# 凪 Nagi Asa for yazi: put in ~/.config/yazi/flavors/nagi-asa.yazi/flavor.toml
+
+[app]
+overall = { fg = "#141c26", bg = "#f4f6fa" }
+
+[mgr]
+cwd = { fg = "#205397", bold = true }
+find_keyword = { fg = "#6b4e15", bold = true, underline = true }
+find_position = { fg = "#713c90", bold = true }
+symlink_target = { fg = "#51545b", italic = true }
+marker_copied = { fg = "#2b5d3b", bg = "#2b5d3b" }
+marker_cut = { fg = "#982d20", bg = "#982d20" }
+marker_marked = { fg = "#2a5a57", bg = "#2a5a57" }
+marker_selected = { fg = "#205397", bg = "#205397" }
+count_copied = { fg = "#f4f6fa", bg = "#2b5d3b" }
+count_cut = { fg = "#f4f6fa", bg = "#982d20" }
+count_selected = { fg = "#f4f6fa", bg = "#205397" }
+border_style = { fg = "#b8c1cd" }
+
+[tabs]
+active = { fg = "#f4f6fa", bg = "#205397", bold = true }
+inactive = { fg = "#51545b", bg = "#e1e6ee" }
+
+[mode]
+normal_main = { fg = "#f4f6fa", bg = "#205397", bold = true }
+normal_alt = { fg = "#205397", bg = "#d4dbe5" }
+select_main = { fg = "#f4f6fa", bg = "#713c90", bold = true }
+select_alt = { fg = "#713c90", bg = "#d4dbe5" }
+unset_main = { fg = "#f4f6fa", bg = "#854017", bold = true }
+unset_alt = { fg = "#854017", bg = "#d4dbe5" }
+
+[indicator]
+parent = { fg = "#141c26", bg = "#d4dbe5" }
+current = { fg = "#141c26", bg = "#d4dbe5", bold = true }
+preview = { fg = "#141c26", bg = "#e1e6ee" }
+
+[status]
+overall = { fg = "#28313d", bg = "#e6ebf2" }
+perm_sep = { fg = "#5b5f67" }
+perm_type = { fg = "#205397" }
+perm_read = { fg = "#6b4e15" }
+perm_write = { fg = "#854017" }
+perm_exec = { fg = "#2b5d3b" }
+progress_label = { fg = "#141c26", bold = true }
+progress_normal = { fg = "#205397", bg = "#d4dbe5" }
+progress_error = { fg = "#982d20", bg = "#d4dbe5" }
+
+[which]
+mask = { bg = "#eceff5" }
+border = { fg = "#205397" }
+cand = { fg = "#205397" }
+rest = { fg = "#5b5f67" }
+desc = { fg = "#28313d" }
+separator_style = { fg = "#5b5f67" }
+
+[confirm]
+border = { fg = "#205397" }
+title = { fg = "#205397", bold = true }
+body = { fg = "#141c26" }
+list = { fg = "#28313d" }
+btn_yes = { fg = "#f4f6fa", bg = "#205397", bold = true }
+btn_no = { fg = "#28313d" }
+
+[spot]
+border = { fg = "#205397" }
+title = { fg = "#205397", bold = true }
+tbl_col = { fg = "#205397" }
+tbl_cell = { fg = "#f4f6fa", bg = "#205397" }
+
+[notify]
+title_info = { fg = "#205397" }
+title_warn = { fg = "#6b4e15" }
+title_error = { fg = "#982d20" }
+
+[pick]
+border = { fg = "#205397" }
+active = { fg = "#205397", bold = true }
+inactive = { fg = "#28313d" }
+
+[input]
+border = { fg = "#205397" }
+title = { fg = "#205397" }
+value = { fg = "#141c26" }
+selected = { fg = "#141c26", bg = "#d4dbe5" }
+
+[cmp]
+border = { fg = "#205397" }
+active = { fg = "#141c26", bg = "#d4dbe5" }
+inactive = { fg = "#28313d" }
+
+[tasks]
+border = { fg = "#205397" }
+title = { fg = "#205397" }
+hovered = { fg = "#205397", bold = true }
+
+[help]
+border = { fg = "#205397" }
+chord = { fg = "#205397" }
+action = { fg = "#28313d" }
+hovered = { fg = "#141c26", bg = "#d4dbe5", bold = true }
+
+[git]
+unknown = { fg = "#5b5f67" }
+ignored = { fg = "#5b5f67" }
+untracked = { fg = "#2a5a57" }
+unstaged = { fg = "#6b4e15" }
+staged = { fg = "#2b5d3b" }
+added = { fg = "#2b5d3b" }
+deleted = { fg = "#982d20" }
+updated = { fg = "#854017" }
+clean = { fg = "#5b5f67" }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "#2a5a57" },
+  { mime = "**/{audio,video}/*", fg = "#713c90" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#854017" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "#3c547c" },
+  { url = "*", is = "orphan", fg = "#982d20" },
+  { url = "*", is = "exec", fg = "#2b5d3b" },
+  { url = "*/", fg = "#205397", bold = true },
+]

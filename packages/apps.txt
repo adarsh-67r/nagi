@@ -16,6 +16,8 @@ Development|VS Code|visual-studio-code-bin
 Development|Antigravity|antigravity-ide
 Development|opencode|opencode-beta
 Development|Zed|zed
+Development|lazygit|lazygit
+Development|Neovim (nagi setup)|neovim tree-sitter-cli
 Development|Docker|docker docker-buildx docker-compose
 Development|Dev toolchain: gh · node · cmake · LSPs|github-cli npm pnpm cmake ninja bash-language-server typescript-language-server vscode-json-languageserver
 Development|Android Studio + JDK 21|android-studio jdk21-openjdk
@@ -29,6 +31,7 @@ Office|Obsidian|obsidian
 Creative|GIMP|gimp
 Creative|Krita|krita
 Creative|Inkscape|inkscape
+Utilities|yazi (terminal file manager)|yazi
 Utilities|LocalSend|localsend-bin
 Utilities|Free Download Manager|freedownloadmanager
 Utilities|KeePassXC|keepassxc
