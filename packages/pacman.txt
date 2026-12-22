@@ -207,6 +207,7 @@ visual-studio-code-bin
 vlc
 vlc-plugins-all
 vulkan-icd-loader
+vulkan-swrast
 wget
 which
 wireplumber
