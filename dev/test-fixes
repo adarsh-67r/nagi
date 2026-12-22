@@ -23,3 +23,10 @@ make other 4; expect 2 4 "another person's key is refused"
 make key 5; echo x >> "$tmp/www/5.tar.gz"; expect 2 5 "changed file is refused"
 if NAGI_FIX_KEY=$tmp/key NAGI_FIX_OUT=$tmp/www dev/make-fix 6 x README.md >/dev/null; then echo "FAIL: packed a file the ISO doesn't carry"; exit 1; fi
 echo "ok: only files the ISO carries"
+NAGI_FIX_KEY=$tmp/key NAGI_FIX_OUT=$tmp/www dev/make-fix 1 "second fix" lib/dotfiles.sh >/dev/null
+expect 0 1 "second fix is accepted"
+mkdir "$tmp/both"; tar -xzf "$tmp/www/1.tar.gz" -C "$tmp/both"
+cmp lib/ui.sh "$tmp/both/lib/ui.sh"; cmp lib/dotfiles.sh "$tmp/both/lib/dotfiles.sh"
+[[ $(<"$tmp/both/FIX.txt") == $'- test fix\n- second fix' ]]; echo "ok: it still holds the first fix"
+if NAGI_FIX_KEY=$tmp/key NAGI_FIX_OUT=$tmp/www dev/make-fix 5 x lib/ui.sh >/dev/null; then echo "FAIL: added to a changed fix"; exit 1; fi
+echo "ok: won't add to a fix someone changed"

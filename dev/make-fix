@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Make a signed fix for a released ISO:  dev/make-fix <iso version> "<what it fixes>" <files...>
 # Files are repo paths the ISO carries (installer/ lib/ dotfiles/ system/ hardware/ scripts/ wallpapers/).
-# Include every file fixed so far for that version: people only get the newest fix. Commit fixes/ to main to publish.
+# Earlier fixes for that version are carried over, since people only get the newest file. Commit fixes/ to main to publish.
 # The key is ~/.ssh/nagi-fix (or $NAGI_FIX_KEY); its public half is in installer/fix-signers.
 set -euo pipefail
 (( $# >= 3 )) || { sed -n '2,5s/^# //p' "$0"; exit 1; }
@@ -12,9 +12,17 @@ for f in "$@"; do
   [[ $f =~ ^(installer|lib|dotfiles|system|hardware|scripts|wallpapers)/ && $f != *..* && -f $f ]] || { echo "not a file the ISO carries: $f"; exit 1; }
 done
 tmp=$(mktemp -d); trap 'rm -r "$tmp"' EXIT
-printf '%s\n' "$what" > "$tmp/FIX.txt"
-mkdir -p "$(dirname "$out")"
-tar -czf "$out" --owner=0 --group=0 -C "$tmp" FIX.txt -C "$PWD" "$@"
+mkdir -p "$(dirname "$out")" "$tmp/fix"
+if [[ -e $out ]]; then
+  # Never re-sign something that isn't ours.
+  echo "nagi $(ssh-keygen -y -f "$key")" > "$tmp/signers"
+  ssh-keygen -q -Y verify -f "$tmp/signers" -I nagi -n "nagi-fix-$version" -s "$out.sig" < "$out" >/dev/null \
+    || { echo "the earlier fix $out is not signed with your key; not adding to it"; exit 1; }
+  tar -xzf "$out" -C "$tmp/fix"
+fi
+printf -- '- %s\n' "$what" >> "$tmp/fix/FIX.txt"
+cp --parents "$@" "$tmp/fix"
+tar -czf "$out" --owner=0 --group=0 -C "$tmp/fix" .
 rm -f "$out.sig"
 ssh-keygen -q -Y sign -f "$key" -n "nagi-fix-$version" "$out"
 echo "Wrote $out and $out.sig:"; tar -tzf "$out"

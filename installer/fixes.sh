@@ -26,7 +26,7 @@ offer_fix() {
       "A fix for this ISO was found, but its signature is wrong, so it was NOT used." || exit 1
   elif (( code == 0 )); then
     echo "A fix for this version of the installer is available:"; echo
-    tar -xzOf "$dir/fix.tar.gz" FIX.txt; echo
+    tar -xzOf "$dir/fix.tar.gz" ./FIX.txt; echo
     if gum confirm "Use it? (only in memory, the USB stick doesn't change)"; then
       tar -xzf "$dir/fix.tar.gz" -C "$share" --no-same-owner || code=3
     else
