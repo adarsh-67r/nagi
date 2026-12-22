@@ -11,7 +11,8 @@ source lib/ui.sh
 source lib/editor-theme.sh
 
 # Dotfiles, relative to $HOME, saved under dotfiles/<group>/. Never add anything holding tokens/keys.
-SHELL_FILES=(.config/fish/config.fish .config/starship.toml .config/fastfetch .config/bat .config/eza)
+SHELL_FILES=(.zshrc .config/zsh/nagi.zsh .config/zsh/fzf.zsh .config/starship.toml .config/fastfetch .config/bat .config/eza
+  .config/yazi .config/lazygit/config.yml)
 # Desktop-wide: Qt on Wayland, font rendering. GTK theming is COSMIC's own.
 DESKTOP_FILES=(.config/environment.d/95-qt.conf .config/fontconfig)
 # COSMIC: theme, panel/dock, compositor, shortcuts, fonts, terminal.
@@ -28,7 +29,8 @@ COSMIC_FILES=(.config/cosmic/com.system76.CosmicTk .config/cosmic/com.system76.C
 APP_FILES=(.config/btop .config/htop .config/mimeapps.list .config/spotify-flags.conf .npmrc
   .config/chromium-flags.conf .config/brave-flags.conf .config/brave-origin-flags.conf .config/helium-browser-flags.conf
   .config/wireplumber/wireplumber.conf.d/51-nagi-bluetooth.conf .config/zed/themes
-  .config/opencode/themes .config/micro/colorschemes/nagi.micro .config/micro/colorschemes/nagi-asa.micro)
+  .config/opencode/themes .config/micro/colorschemes/nagi.micro .config/micro/colorschemes/nagi-asa.micro
+  .config/nvim)
 WALLPAPER_DIR=Pictures/wallpaper
 # Generic /etc files.
 ETC_FILES=(snapper/configs/root systemd/zram-generator.conf)
@@ -77,16 +79,15 @@ is_omen() { [[ "$(cat /sys/class/dmi/id/board_name 2>/dev/null)" == "$OMEN_BOARD
 copy_group() {  # copy_group <group> <files...>
   local g=$1 f; shift
   for f in "$@"; do
-    [[ -e ~/$f ]] || { echo "skip (missing): ~/$f"; continue; }
-    mkdir -p "dotfiles/$g/$(dirname "$f")"; cp -a ~/"$f" "dotfiles/$g/$f"
+    [[ -e ~/$f ]] || { echo "not on this machine, kept nagi's copy: ~/$f"; continue; }
+    rm -rf "dotfiles/$g/$f"; mkdir -p "dotfiles/$g/$(dirname "$f")"; cp -a ~/"$f" "dotfiles/$g/$f"
   done
 }
 
 save() {
-  comm -12 <(pacman -Qqen | sort) <(pacman -Slq | sort -u) | grep -Ev "$SKIP" | grep -Ev "$GPU" > packages/pacman.txt
-  pacman -Qqem | grep -v -- '-debug$' | grep -Ev "$SKIP" | grep -Ev "$GPU" > packages/aur.txt
+  # Only on a clean repo, so `git restore .` always undoes a save.
+  [[ -z $(git status --porcelain) ]] || { echo "Uncommitted changes in nagi. Commit them first, then save."; exit 1; }
   # wallpapers/ is curated in the repo (size variants live only there), so it isn't saved from this machine.
-  rm -rf dotfiles system hardware/omen-8bcd/etc
   copy_group shell "${SHELL_FILES[@]}"
   local f
   copy_group desktop "${DESKTOP_FILES[@]}"
@@ -94,9 +95,13 @@ save() {
   copy_group cosmic "${COSMIC_FILES[@]}"
   # Store home paths as a placeholder so the configs work for any username.
   grep -rlIF "$HOME" dotfiles | xargs -r sed -i "s|$HOME|__HOME__|g" || true  # grep exits 1 when nothing matches
-  for f in "${ETC_FILES[@]}"; do mkdir -p "system/$(dirname "$f")"; cp /etc/"$f" "system/$f"; done
-  for f in "${OMEN_ETC_FILES[@]}"; do mkdir -p "hardware/omen-8bcd/etc/$(dirname "$f")"; cp /etc/"$f" "hardware/omen-8bcd/etc/$f"; done
-  echo "Saved. Review with: git diff"
+  for f in "${ETC_FILES[@]}"; do [[ -e /etc/$f ]] || continue; mkdir -p "system/$(dirname "$f")"; cp /etc/"$f" "system/$f"; done
+  for f in "${OMEN_ETC_FILES[@]}"; do [[ -e /etc/$f ]] || continue; mkdir -p "hardware/omen-8bcd/etc/$(dirname "$f")"; cp /etc/"$f" "hardware/omen-8bcd/etc/$f"; done
+  # Package lists are edited by hand: one machine's packages aren't what everyone should get.
+  local new
+  new=$(pacman -Qqe | grep -v -- '-debug$' | grep -Ev "$SKIP" | grep -Ev "$GPU" | grep -vxFf packages/pacman.txt | grep -vxFf packages/aur.txt || true)
+  [[ -z $new ]] || printf 'Installed here but not in packages/ (add by hand if nagi should ship them):\n%s\n' "$new"
+  echo "Saved. Review with: git diff   Undo with: git restore . && git clean -fd dotfiles"
 }
 
 pacman_tweaks() {
@@ -317,9 +322,13 @@ dry_run() {
   echo; echo "Plus GPU drivers picked by chwd. Dry run: nothing was installed."
 }
 
+# From the user database: $SHELL is only what this session started with.
+use_zsh() { [[ $(getent passwd "$USER" | cut -d: -f7) == */zsh ]] || sudo chsh -s /usr/bin/zsh "$USER"; }
+
 update() {
   [[ $EUID -ne 0 ]] || { echo "Run as your normal user (it uses sudo)."; exit 1; }
   install_packages
+  use_zsh
   apply_files
   setup_editor_theme
   sudo systemctl daemon-reload
@@ -340,7 +349,7 @@ install_nagi() {
   install_packages
   gpu_drivers
 
-  [[ $SHELL == */fish ]] || sudo chsh -s /usr/bin/fish "$USER"
+  use_zsh
 
   setup_snapper
   apply_files
