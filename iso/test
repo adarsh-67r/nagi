@@ -14,7 +14,8 @@ credential() { echo "type=11,value=io.systemd.credential.binary:$1=$(base64 -w0)
 # The script goes in through systemd credentials, so the ISO itself carries no test code.
 boot() {
   local name=$1 minutes=$2 script=$3 vm monitor i; shift 3
-  local log=$out/$name.log unit="[Unit]
+  local log=$out/$name.log unit
+  unit="[Unit]
 After=graphical.target
 [Service]
 Type=oneshot

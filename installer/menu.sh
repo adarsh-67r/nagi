@@ -2,10 +2,11 @@
 # The nagi installer's questions. Writes the answers to a file and hands it to engine.sh after one final confirmation.
 #   menu.sh [--dry-run]
 set -euo pipefail
-here=$(realpath "$(dirname "$0")")
+cd "$(dirname "$0")/.."
+here=$PWD/installer
 [[ $EUID == 0 ]] || exec sudo bash "$here/menu.sh" "$@"
-source "$here/../lib/ui.sh"
-source "$here/fixes.sh"
+source lib/ui.sh
+source installer/fixes.sh
 ui_colors
 answers=""
 trap '[[ -z $answers ]] || rm -f "$answers"; read -rsp $'"'"'\nPress Enter to close.'"'"' || true' EXIT
@@ -17,7 +18,7 @@ ask() { local v="" title=$1; shift; while [[ -z $v ]]; do v=$(gum input --header
 page
 [[ -d /sys/firmware/efi ]] || { echo "This computer started in BIOS mode. nagi needs UEFI: turn it on in the firmware settings."; exit 1; }
 # After a fix, start again so the new files are used. FIX.txt being there means that already happened.
-if [[ ! -e $here/../FIX.txt ]] && offer_fix "$(realpath "$here/..")"; then trap - EXIT; exec bash "$here/menu.sh" "$@"; fi
+if [[ ! -e FIX.txt ]] && offer_fix "$PWD"; then trap - EXIT; exec bash "$here/menu.sh" "$@"; fi
 
 online="Online   newest packages and the right graphics drivers (recommended)"
 offline="Offline  only what is on this USB stick; update later"
