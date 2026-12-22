@@ -27,7 +27,8 @@ COSMIC_FILES=(.config/cosmic/com.system76.CosmicTk .config/cosmic/com.system76.C
   .config/cosmic/com.system76.CosmicSettings.Shortcuts .config/cosmic/com.system76.CosmicSettings.WindowRules)
 APP_FILES=(.config/btop .config/htop .config/mimeapps.list .config/spotify-flags.conf .npmrc
   .config/chromium-flags.conf .config/brave-flags.conf .config/brave-origin-flags.conf .config/helium-browser-flags.conf
-  .config/wireplumber/wireplumber.conf.d/51-nagi-bluetooth.conf .config/zed/themes)
+  .config/wireplumber/wireplumber.conf.d/51-nagi-bluetooth.conf .config/zed/themes
+  .config/opencode/themes .config/micro/colorschemes/nagi.micro .config/micro/colorschemes/nagi-asa.micro)
 WALLPAPER_DIR=Pictures/wallpaper
 # Generic /etc files.
 ETC_FILES=(snapper/configs/root systemd/zram-generator.conf)

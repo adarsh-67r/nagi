@@ -11,6 +11,8 @@ cp "$src/ports/btop/nagi.theme" dotfiles/apps/.config/btop/themes/
 cp "$src/ports/bat/Nagi.tmTheme" dotfiles/shell/.config/bat/themes/
 cp "$src/ports/eza/theme.yml" dotfiles/shell/.config/eza/
 mkdir -p dotfiles/apps/.config/zed/themes && cp "$src"/ports/zed/themes/*.json dotfiles/apps/.config/zed/themes/
+mkdir -p dotfiles/apps/.config/opencode/themes && cp "$src"/ports/opencode/*.json dotfiles/apps/.config/opencode/themes/
+mkdir -p dotfiles/apps/.config/micro/colorschemes && cp "$src"/ports/micro/*.micro dotfiles/apps/.config/micro/colorschemes/
 
 # Shell colors live inside nagi's own configs: swap just the color block.
 python3 - "$src" <<'EOF'
