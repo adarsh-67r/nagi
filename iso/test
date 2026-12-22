@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Boot the ISO in a VM and check that the desktop comes up:  iso/test <iso> <uefi|bios> <output folder>
+# Leaves screen.png and serial.log in the output folder. Needs qemu, edk2-ovmf and /dev/kvm.
+set -euo pipefail
+iso=$1 firmware=$2 out=$3
+mkdir -p "$out"
+
+# Runs inside the live system. Handed in through systemd credentials, so the ISO itself carries no test code.
+check='[Unit]
+After=graphical.target
+[Service]
+Type=oneshot
+StandardOutput=file:/dev/ttyS0
+ExecStart=/bin/bash -c "\
+  for i in {1..90}; do pgrep -u live cosmic-panel && pgrep -u live cosmic-bg && up=1 && break; sleep 2; done; \
+  sleep 20; \
+  echo failed units:; systemctl --failed --no-legend --plain; sudo -u live XDG_RUNTIME_DIR=/run/user/1000 systemctl --user --failed --no-legend --plain; \
+  echo online: $$(nm-online -q -t 30 && echo yes || echo no); \
+  df -h /; free -m; \
+  [[ $$up ]] && pgrep -u live cosmic-panel && echo NAGI-TEST-PASS || echo NAGI-TEST-FAIL"'
+credential() { echo "type=11,value=io.systemd.credential.binary:$1=$(base64 -w0)"; }
+
+args=(-enable-kvm -cpu host -smp 4 -m 6G -device virtio-vga -display none -nic user,model=virtio-net-pci
+  -cdrom "$iso" -boot d -serial "file:$out/serial.log" -monitor stdio
+  -smbios "$(credential systemd.extra-unit.nagi-test.service <<<"$check")"
+  -smbios "$(credential systemd.unit-dropin.graphical.target~nagi-test <<<$'[Unit]\nWants=nagi-test.service')")
+if [[ $firmware == uefi ]]; then
+  cp /usr/share/edk2/x64/OVMF_VARS.4m.fd "$out/vars.fd"
+  args+=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd
+    -drive "if=pflash,format=raw,file=$out/vars.fd")
+fi
+
+coproc VM { exec qemu-system-x86_64 "${args[@]}"; }
+vm=$VM_PID monitor=${VM[1]}
+trap 'kill "$vm" 2>/dev/null || true' EXIT
+for ((i = 0; i < 120; i++)); do
+  sleep 5
+  kill -0 "$vm" || { echo "the VM stopped"; exit 1; }
+  if grep -q NAGI-TEST "$out/serial.log"; then break; fi
+done
+echo "screendump -f png $out/screen.png" >&"$monitor"
+sleep 3
+cat "$out/serial.log"
+grep -q NAGI-TEST-PASS "$out/serial.log"

@@ -1,0 +1,8 @@
+[Unit]
+Description=Create the pacman keyring
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/pacman-key --init
+ExecStart=/usr/bin/pacman-key --populate

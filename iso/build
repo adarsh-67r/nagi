@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Build the nagi live ISO into iso/out/. Changes pacman's keys and packages, so it only runs in a throwaway container:
+#   docker run --rm --privileged -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
+set -euo pipefail
+[[ -f /.dockerenv && $EUID == 0 ]] || { echo "Run this in a container, see the top of $0"; exit 1; }
+cd "$(dirname "$0")/.."
+
+trust() {  # trust <key fingerprint>
+  local ks
+  # Keyservers are flaky; try several.
+  for ks in keyserver.ubuntu.com keys.openpgp.org pgp.mit.edu; do
+    timeout 30 pacman-key --recv-key "$1" --keyserver "$ks" && break
+  done
+  pacman-key --lsign-key "$1"
+}
+
+pacman-key --init
+pacman-key --populate archlinux
+trust 882DCFE48E2051D48E2562ABF3B607488DB35A47  # CachyOS
+trust EF925EA60F33D0CB85C44AD13056513887B78AEB  # Chaotic-AUR
+# iso/pacman.conf needs both mirror lists, so fetch those first.
+pacman -Syu --noconfirm archiso
+# shellcheck disable=SC2016  # pacman fills in $arch and $repo
+pacman --config <(cat /etc/pacman.conf; printf '[cachyos]\nServer = https://mirror.cachyos.org/repo/$arch/$repo\n') \
+  -Sy --noconfirm cachyos-keyring cachyos-mirrorlist
+pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' \
+  'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
+
+iso/profile /tmp/profile
+mkarchiso -v -w /tmp/work -o iso/out /tmp/profile
+ls -lh iso/out

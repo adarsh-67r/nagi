@@ -1,0 +1,40 @@
+name: iso
+on:
+  workflow_dispatch:
+  push:
+    branches: [iso]
+permissions:
+  contents: read
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
+      - name: Build
+        run: docker run --rm --privileged -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
+      - name: Boot it with UEFI and BIOS
+        run: |
+          docker run --rm --device /dev/kvm -v "$PWD:/nagi" -w /nagi archlinux:latest bash -c '
+            pacman -Syu --noconfirm qemu-base qemu-hw-display-virtio-vga edk2-ovmf
+            result=0
+            for firmware in uefi bios; do iso/test iso/out/*.iso $firmware iso/out/$firmware || result=1; done
+            exit $result'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-tests
+          path: |
+            iso/out/*/screen.png
+            iso/out/*/serial.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nagi-iso
+          path: iso/out/*.iso
+          compression-level: 0
+          retention-days: 3

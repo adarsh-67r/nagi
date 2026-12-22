@@ -1,0 +1,14 @@
+[terminal]
+vt = "1"
+
+[general]
+service = "login"
+
+# Log straight in once per boot; logging out shows the normal COSMIC login (user live, no password).
+[initial_session]
+command = "start-cosmic"
+user = "live"
+
+[default_session]
+command = "cosmic-greeter-start"
+user = "cosmic-greeter"
