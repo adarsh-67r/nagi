@@ -34,6 +34,9 @@ copy_dotfiles "$out/airootfs/home/live" /home/live
 share=$out/airootfs/usr/share
 mkdir -p "$share/nagi/assets" "$share/applications"
 cp -r installer lib dotfiles wallpapers system hardware scripts "$share/nagi"
+version=$(date +%Y.%m.%d)
+echo "$version" > "$share/nagi/version"  # which signed fixes are for this ISO
+sed -i "s/^iso_version=.*/iso_version=\"$version\"/" "$out/profiledef.sh"
 cp assets/logo-small.png "$share/nagi/assets"
 mv "$share/nagi/installer/nagi-install.desktop" "$share/applications"
 sed -i 's/^\[$/[\n    "nagi-install",/' "$out/airootfs/home/live/.config/cosmic/com.system76.CosmicAppList/v1/favorites"

@@ -14,6 +14,8 @@ jobs:
         shell: bash
       - run: dev/test-editor-theme
         shell: bash
+      - run: dev/test-fixes
+        shell: bash
 
   packages:
     runs-on: ubuntu-latest

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Check that the installer takes a good signed fix and refuses every other kind. Uses throwaway keys.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source installer/fixes.sh
+tmp=$(mktemp -d); trap 'rm -r "$tmp"' EXIT
+ssh-keygen -q -t ed25519 -N '' -C test -f "$tmp/key"; ssh-keygen -q -t ed25519 -N '' -C other -f "$tmp/other"
+echo "nagi $(cat "$tmp/key.pub")" > "$tmp/signers"
+make() { NAGI_FIX_KEY=$tmp/$1 NAGI_FIX_OUT=$tmp/www dev/make-fix "$2" "test fix" lib/ui.sh installer/engine.sh >/dev/null; }
+expect() {  # expect <code> <version> <what>
+  local dir code=0; dir=$(mktemp -d -p "$tmp")
+  fetch_fix "file://$tmp/www" "$2" "$tmp/signers" "$dir" || code=$?
+  [[ $code == "$1" ]] || { echo "FAIL: $3 (got $code, want $1)"; exit 1; }
+  echo "ok: $3"
+}
+make key 1; expect 0 1 "good fix is accepted"
+mkdir "$tmp/share"; tar -xzf "$tmp/www/1.tar.gz" -C "$tmp/share"
+cmp lib/ui.sh "$tmp/share/lib/ui.sh"; grep -q "test fix" "$tmp/share/FIX.txt"; echo "ok: it unpacks into place"
+expect 1 2 "no fix for this version"
+cp "$tmp/www/1.tar.gz" "$tmp/www/3.tar.gz"; expect 2 3 "missing signature is refused"
+cp "$tmp/www/1.tar.gz.sig" "$tmp/www/3.tar.gz.sig"; expect 2 3 "fix for another version is refused"
+make other 4; expect 2 4 "another person's key is refused"
+make key 5; echo x >> "$tmp/www/5.tar.gz"; expect 2 5 "changed file is refused"
+if NAGI_FIX_KEY=$tmp/key NAGI_FIX_OUT=$tmp/www dev/make-fix 6 x README.md >/dev/null; then echo "FAIL: packed a file the ISO doesn't carry"; exit 1; fi
+echo "ok: only files the ISO carries"
