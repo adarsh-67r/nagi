@@ -1,9 +1,11 @@
 name: iso
 on:
   workflow_dispatch:
-  push:
-    branches: [iso]
-    paths-ignore: ['**.md', LICENSE]
+    inputs:
+      release:
+        description: Release ISO (smallest file, about 7 minutes slower)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,8 +20,7 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
       - name: Build
-        # Level 19 takes over 7 minutes. Pushes only need a test ISO; run this workflow by hand for a release one.
-        run: docker run --rm --privileged -e ZSTD_LEVEL=${{ github.event_name == 'push' && 3 || 19 }} -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
+        run: docker run --rm --privileged -e ZSTD_LEVEL=${{ inputs.release && 19 || 3 }} -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
       - uses: actions/upload-artifact@v7
         with:
           name: nagi-iso
