@@ -23,7 +23,7 @@ Development|Dev toolchain: gh · node · cmake · LSPs|github-cli npm pnpm cmake
 Development|Android Studio + JDK 21|android-studio jdk21-openjdk
 Media|Spotify|spotify
 Media|OBS Studio + plugins|obs-studio obs-backgroundremoval droidcam-obs-plugin
-Media|VLC|vlc
+Media|VLC|vlc vlc-plugins-all
 Media|mpv|mpv
 Office|OnlyOffice|onlyoffice-bin
 Office|LibreOffice|libreoffice-fresh

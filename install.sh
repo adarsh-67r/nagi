@@ -9,6 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source lib/ui.sh
 source lib/editor-theme.sh
+source lib/dotfiles.sh
 
 # Dotfiles, relative to $HOME, saved under dotfiles/<group>/. Never add anything holding tokens/keys.
 SHELL_FILES=(.zshrc .config/zsh/nagi.zsh .config/zsh/fzf.zsh .config/starship.toml .config/fastfetch .config/bat .config/eza
@@ -31,7 +32,6 @@ APP_FILES=(.config/btop .config/htop .config/mimeapps.list .config/spotify-flags
   .config/wireplumber/wireplumber.conf.d/51-nagi-bluetooth.conf .config/zed/themes
   .config/opencode/themes .config/micro/colorschemes/nagi.micro .config/micro/colorschemes/nagi-asa.micro
   .config/nvim)
-WALLPAPER_DIR=Pictures/wallpaper
 # Generic /etc files.
 ETC_FILES=(snapper/configs/root systemd/zram-generator.conf)
 # HP OMEN 16 (board 8BCD) only, in hardware/omen-8bcd/: lets the RTX 4050 sleep and resume.
@@ -286,14 +286,8 @@ install_packages() {
 
 # Dotfiles, scripts, wallpapers and /etc files from the repo into place.
 apply_files() {
-  local f rel
-  while IFS= read -r f; do
-    rel=${f#dotfiles/*/}
-    mkdir -p ~/"$(dirname "$rel")"
-    cp -a "$f" ~/"$rel"
-    if grep -qIF __HOME__ ~/"$rel"; then sed -i "s|__HOME__|$HOME|g" ~/"$rel"; fi
-  done < <(find dotfiles -type f)
-  mkdir -p ~/"$WALLPAPER_DIR" ~/.local/bin && cp -r wallpapers/. ~/"$WALLPAPER_DIR"/ && cp scripts/* ~/.local/bin/
+  copy_dotfiles ~ ~
+  mkdir -p ~/.local/bin && cp scripts/* ~/.local/bin/
   sudo cp -r system/. /etc/
   if is_omen; then sudo cp -r hardware/omen-8bcd/etc/. /etc/; fi
 }
