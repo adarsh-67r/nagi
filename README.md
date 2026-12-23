@@ -77,7 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/nagi-hq/nagi/main/setup.sh | bash
 It clones nagi to `~/nagi` and opens the setup menu. Every row shows its current value; open one to change it, then **Start installation**:
 
 ```
-  1. Apps                │ 13 selected
+  1. Apps                │ 18 selected
   2. Kernel              │ CachyOS + LTS
   3. Parallel downloads  │ 5
   4. Cloudflare WARP     │ no
@@ -87,7 +87,7 @@ It clones nagi to `~/nagi` and opens the setup menu. Every row shows its current
 | Row | Choices |
 |---|---|
 | Apps | Checklists per category: browsers, chat, development, media, office, creative, utilities. My apps start ticked; untick them or add others: Firefox, Zen, Vivaldi, LibreWolf, Chromium, Vesktop, Telegram, LibreOffice, Obsidian, GIMP, Krita… |
-| Kernel | CachyOS + LTS (booted by default), CachyOS only, or Stock: the kernel archinstall set up |
+| Kernel | CachyOS + LTS (CachyOS boots by default), CachyOS only, or Stock: the kernel archinstall set up |
 | Parallel downloads | How many packages pacman fetches at once |
 
 Graphics drivers aren't a menu row: CachyOS's `chwd` detects your GPUs and installs the right ones, the same way the CachyOS installer does. You get a summary before anything installs. To skip the menu and take the defaults, add `-s -- --all` after `bash`. To see what a setup would install without installing anything, run `./install.sh --dry-run` from `~/nagi`.
@@ -198,10 +198,10 @@ git add -A && git commit -m "update" && git push
 <summary>&nbsp;🛠️ <b>What <code>install.sh</code> does</b></summary>
 <br>
 
-1. Tweaks pacman (Color, ILoveCandy, VerbosePkgLists, 5 parallel downloads) and builds AUR packages on all CPU cores
-2. Adds chaotic-aur, the CachyOS repos (via CachyOS's own script) and multilib
-3. Opens the setup menu (apps, kernel, downloads, WARP), then logs everything to `~/nagi-install.log`
-4. Installs everything in `packages/`, COSMIC included, then runs `chwd` for your GPU drivers
+1. Opens the setup menu (apps, kernel, downloads, WARP), then logs everything to `~/nagi-install.log`
+2. Tweaks pacman (Color, ILoveCandy, VerbosePkgLists, no download timeout, your number of parallel downloads) and builds AUR packages on all CPU cores
+3. Adds chaotic-aur, the CachyOS repos (via CachyOS's own script) and multilib
+4. Installs the desktop and the apps you picked from `packages/`, then runs `chwd` for your GPU drivers
 5. Makes zsh your login shell
 6. Sets up Snapper and snap-pac, so every update is snapshotted
 7. Copies dotfiles, COSMIC settings, wallpapers, scripts and system configs into place
@@ -223,16 +223,16 @@ nagi/
 ├── archinstall.json      the base-system preset
 ├── packages/             pacman.txt, aur.txt, apps.txt (the installer's app menu)
 ├── dotfiles/
-│   ├── shell/            zsh, starship, fastfetch, bat, yazi, lazygit
+│   ├── shell/            zsh, starship, fastfetch, bat, eza, yazi, lazygit
 │   ├── desktop/          Qt on Wayland, fontconfig
 │   ├── cosmic/           COSMIC settings: theme, panel, dock, shortcuts, fonts, terminal
-│   └── apps/             Neovim, btop, htop, default apps, browser Wayland flags, npm, Bluetooth audio
+│   └── apps/             Neovim, btop, Zed, micro, opencode, default apps, browser flags, npm, Bluetooth audio
 ├── themes/               Nagi theme files from nagi-theme: cosmic/ (desktop + terminal)
 ├── system/               /etc configs: zram, snapper
 ├── hardware/omen-8bcd/   HP OMEN 16 fix (applied only on that board)
 ├── scripts/              upd, nagi-update
-├── lib/                  the installer's look
-├── dev/                  CI tests: package check
+├── lib/                  shared by the scripts: menus, dotfiles, editor theme
+├── dev/                  CI tests, and sync-theme to pull in nagi-theme
 ├── wallpapers/           Giyu, in a couple of moods
 └── assets/               screenshots and README art
 ```
@@ -243,7 +243,7 @@ nagi/
 <summary>&nbsp;🧪 <b>Tests</b></summary>
 <br>
 
-Every push runs ShellCheck and `dev/check-packages`, which fails if any package nagi can install is missing from the Arch and CachyOS repos and the AUR.
+Every push runs ShellCheck, `dev/test-editor-theme` and `dev/check-packages`, which fails if any package nagi can install is missing from the Arch and CachyOS repos and the AUR.
 
 </details>
 
@@ -306,7 +306,7 @@ nagi aims for the same: a desktop that stays out of your way.
 
 ## 📜 License
 
-[MIT](LICENSE) for my scripts and configs. Third-party themes and widgets keep their own licenses.
+[MIT](LICENSE) for my scripts and configs. The yazi plugins and the Neovim setup keep their own (also MIT).
 
 <br>
 
