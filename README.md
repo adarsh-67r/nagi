@@ -89,7 +89,6 @@ It clones nagi to `~/nagi` and opens the setup menu. Every row shows its current
 | Apps | Checklists per category: browsers, chat, development, media, office, creative, utilities. My apps start ticked; untick them or add others: Firefox, Zen, Vivaldi, LibreWolf, Chromium, Vesktop, Telegram, LibreOffice, Obsidian, GIMP, Krita… |
 | Kernel | CachyOS + LTS (booted by default), CachyOS only, or Stock: the kernel archinstall set up |
 | Parallel downloads | How many packages pacman fetches at once |
-| Cloudflare WARP | The WARP VPN client and its service |
 
 Graphics drivers aren't a menu row: CachyOS's `chwd` detects your GPUs and installs the right ones, the same way the CachyOS installer does. You get a summary before anything installs. To skip the menu and take the defaults, add `-s -- --all` after `bash`. To see what a setup would install without installing anything, run `./install.sh --dry-run` from `~/nagi`.
 
