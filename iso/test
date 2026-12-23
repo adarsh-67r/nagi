@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Test the ISO in a VM:  iso/test <iso> <uefi|bios|install> <output folder>
+# Test the ISO in a VM:  iso/test <iso> <uefi|bios|install|online> <output folder>
 #   uefi, bios  boot it and check that the desktop comes up
 #   install     install nagi offline onto a blank disk, then boot that disk without the ISO
+#   online      the same with the online method: updates, drivers and the nagi repo
 # Leaves screenshots and serial logs in the output folder. Needs qemu, edk2-ovmf and /dev/kvm.
 # shellcheck disable=SC2016,SC2054  # the VM expands the $s, and the commas are QEMU syntax
 set -euo pipefail
@@ -50,8 +51,15 @@ sleep 15  # let it draw, and catch a desktop that starts and then crashes
 echo "online: $(nm-online -q -t 30 && echo yes || echo no)"
 pgrep -u live cosmic-panel && pgrep -u live cosmic-bg'
 
+method=offline nic=none online_checks=
+if [[ $mode == online ]]; then
+  method=online nic=user,model=virtio-net-pci
+  online_checks='check "! pacman -Qu"
+check "[[ \$(stat -c %U /home/giyu/nagi/.git) == giyu ]]"'
+fi
+
 install='cat > /run/answers <<EOT
-METHOD=offline
+METHOD='$method'
 DISK=/dev/vda
 HOSTNAME=nagi-test
 USERNAME=giyu
@@ -62,10 +70,14 @@ TIMEZONE=Europe/Berlin
 LAYOUT=de
 EOT
 cd /usr/share/nagi
+[[ '$method' == offline ]] || nm-online -q -t 60
 sed s/giyu/Bad:Name/ /run/answers > /run/bad
 if bash installer/engine.sh /run/bad --dry-run; then echo "accepted a bad username"; exit 1; fi
 bash installer/engine.sh /run/answers --dry-run && [[ -z $(lsblk -nro FSTYPE /dev/vda) ]] || exit 1
-bash installer/engine.sh /run/answers && ! mountpoint -q /mnt && sync'
+# The engine only warns when an online step fails, but here that is a failure.
+set -o pipefail
+bash installer/engine.sh /run/answers 2>&1 | tee /run/install.log && ! mountpoint -q /mnt &&
+  ! grep -aE "^WARNING: (this failed|could not)" /run/install.log && sync'
 
 installed_check='for i in {1..45}; do systemctl is-active -q cosmic-greeter && pgrep -u cosmic-greeter cosmic-greeter && break; sleep 2; done
 sleep 15
@@ -89,6 +101,7 @@ check "grep -qx NUMBER_LIMIT=.50. /etc/snapper/configs/root"
 check "systemctl is-enabled -q snapper-cleanup.timer limine-snapper-sync"
 check "snapper --no-dbus create -d test && snapper --no-dbus list | grep -q test"
 check "systemctl is-active -q cosmic-greeter && pgrep -u cosmic-greeter cosmic-greeter"
+'$online_checks'
 [[ -z ${bad:-} ]]'
 
 if [[ $mode != bios ]]; then
@@ -98,10 +111,10 @@ fi
 case $mode in
   bios) boot live 10 "$live_check" -cdrom "$iso" -boot d -nic user,model=virtio-net-pci ;;
   uefi) boot live 10 "$live_check" "${uefi[@]}" -cdrom "$iso" -nic user,model=virtio-net-pci ;;
-  install)
+  install|online)
     disk=(-drive "if=virtio,format=qcow2,file=$out/disk.qcow2")
     qemu-img create -q -f qcow2 "$out/disk.qcow2" 40G
-    boot install 25 "$install" "${uefi[@]}" "${disk[@]}" -cdrom "$iso" -nic none
+    boot install 40 "$install" "${uefi[@]}" "${disk[@]}" -cdrom "$iso" -nic "$nic"
     boot installed 10 "$installed_check" "${uefi[@]}" "${disk[@]}" -nic none
     rm "$out/disk.qcow2" ;;
   *) echo "unknown test: $mode"; exit 1 ;;
