@@ -80,7 +80,7 @@ It clones nagi to `~/nagi` and opens the setup menu. Every row shows its current
   1. Apps                │ 13 selected
   2. Kernel              │ CachyOS + LTS
   3. Parallel downloads  │ 5
-  4. Cloudflare WARP     │ yes
+  4. Cloudflare WARP     │ no
   5. Start installation
 ```
 
