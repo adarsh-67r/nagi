@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [iso]
+    paths-ignore: ['**.md', LICENSE]
 permissions:
   contents: read
 concurrency:
@@ -13,12 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache; df -h /
       - name: Build
-        run: docker run --rm --privileged -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
-      - uses: actions/upload-artifact@v4
+        # Level 19 takes over 7 minutes. Pushes only need a test ISO; run this workflow by hand for a release one.
+        run: docker run --rm --privileged -e ZSTD_LEVEL=${{ github.event_name == 'push' && 3 || 19 }} -v "$PWD:/nagi" archlinux:latest /nagi/iso/build
+      - uses: actions/upload-artifact@v7
         with:
           name: nagi-iso
           path: iso/out/*.iso
@@ -34,8 +36,8 @@ jobs:
       matrix:
         mode: [uefi, bios, install]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: nagi-iso
           path: iso/out
@@ -45,7 +47,7 @@ jobs:
           docker run --rm --device /dev/kvm -v "$PWD:/nagi" -w /nagi archlinux:latest bash -c '
             pacman -Syu --noconfirm qemu-base qemu-hw-display-virtio-vga qemu-hw-display-virtio-gpu edk2-ovmf >/dev/null
             iso/test iso/out/*.iso ${{ matrix.mode }} iso/out/${{ matrix.mode }}'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-${{ matrix.mode }}

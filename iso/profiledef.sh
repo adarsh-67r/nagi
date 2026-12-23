@@ -11,7 +11,7 @@ install_dir="nagi"
 bootmodes=('bios.syslinux' 'uefi.systemd-boot')
 pacman_conf="pacman.conf"
 airootfs_image_type="squashfs"
-airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '19' '-b' '1M')
+airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' "${ZSTD_LEVEL:-19}" '-b' '1M')
 # archiso keeps changes in 256 MB of RAM by default, too little for a desktop.
 kernel_params_x86_64="quiet loglevel=3 cow_spacesize=50%"
 file_permissions=(
