@@ -157,8 +157,7 @@ menu_defaults() {
   CFG[kernel]=Stock
   if in_lists linux-cachyos; then CFG[kernel]=CachyOS; fi
   if in_lists linux-cachyos-lts; then CFG[kernel]="CachyOS + LTS"; fi
-  CFG[warp]=no
-  if in_lists cloudflare-warp-bin; then CFG[warp]=yes; fi
+  CFG[warp]=no  # opt-in, even when `save` recorded it here
 }
 
 
