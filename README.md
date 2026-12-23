@@ -10,7 +10,15 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=2600&pause=1400&color=A2C9FD&center=true&vCenter=true&width=560&lines=%E2%9D%AF+%E5%87%AA+eleventh+form%3A+Dead+Calm;%E2%9D%AF+Arch+%C2%B7+CachyOS+%C2%B7+COSMIC;%E2%9D%AF+no+ripples%2C+no+noise;%E2%9D%AF+a+desktop+that+stays+out+of+your+way" alt="tagline">
 
-<br>
+<br><br>
+
+<img alt="Desktop: COSMIC" src="https://img.shields.io/badge/desktop-COSMIC-a2c9fd?style=for-the-badge&labelColor=0a131d&color=a2c9fd">
+<img alt="Base: Arch and CachyOS" src="https://img.shields.io/badge/base-Arch_%2B_CachyOS-bbc7db?style=for-the-badge&labelColor=0a131d&color=bbc7db">
+<img alt="Shell: zsh" src="https://img.shields.io/badge/shell-zsh-f0b08a?style=for-the-badge&labelColor=0a131d&color=f0b08a">
+<a href="https://github.com/nagi-hq/nagi/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/nagi-hq/nagi?style=for-the-badge&labelColor=0a131d&color=9fd3b0"></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-d6bee4?style=for-the-badge&labelColor=0a131d&color=d6bee4"></a>
+
+<br><br>
 
 <img src="assets/rice.png" alt="Desktop with terminal" width="92%">
 
