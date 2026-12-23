@@ -137,10 +137,9 @@ in_target bash -c 'pacman -U --noconfirm /usr/share/nagi/offline/*.pkg.tar.zst'
 rm -f "$T"/boot/{vmlinuz,initramfs}-linux-cachyos*
 
 step "Turning on snapshots"
-btrfs subvolume create "$T/.snapshots"
-chmod 750 "$T/.snapshots"
-echo 'SNAPPER_CONFIGS="root"' > "$T/etc/conf.d/snapper"
-in_target systemctl enable limine-snapper-sync.service snapper-cleanup.timer
+# Installing cachyos-snapper-support set snapper up, but with its own settings instead of nagi's.
+cp system/snapper/configs/root "$T/etc/snapper/configs/root"
+in_target systemctl enable limine-snapper-sync.service
 
 if [[ ${A[METHOD]} == online ]]; then
   step "Updating and installing drivers"
