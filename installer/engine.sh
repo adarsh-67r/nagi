@@ -147,7 +147,7 @@ if [[ ${A[METHOD]} == online ]]; then
   if ! { in_target pacman -Syu --noconfirm && in_target chwd -a; }; then
     echo "WARNING: this failed. nagi still works; after restarting run: sudo pacman -Syu && sudo chwd -a"
   fi
-  in_target runuser -u "$user" -- git clone -q https://github.com/adarsh-67r/nagi "$home/nagi" \
+  in_target runuser -u "$user" -- git clone -q https://github.com/nagi-hq/nagi "$home/nagi" \
     || echo "WARNING: could not download the nagi repo; nagi-update needs it in ~/nagi"
 else
   echo "Offline install: after restarting, connect and run: sudo pacman -Syu && sudo chwd -a"

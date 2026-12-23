@@ -63,7 +63,7 @@ This README explains things for him.</i></p>
 **1. Base system.** Boot the Arch ISO and run archinstall with nagi's preset (Limine, Minimal profile, PipeWire, NetworkManager, zram, multilib, `git`):
 
 ```sh
-archinstall --config https://raw.githubusercontent.com/adarsh-67r/nagi/main/archinstall.json
+archinstall --config https://raw.githubusercontent.com/nagi-hq/nagi/main/archinstall.json
 ```
 
 You still pick the disk (**btrfs**, default subvolumes, **Snapper** snapshots), user and password. The preset's timezone and keyboard are for India, so change them in the menu if that's not you.
@@ -71,7 +71,7 @@ You still pick the disk (**btrfs**, default subvolumes, **Snapper** snapshots), 
 **2. nagi.** Reboot, log in on the TTY, then:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/adarsh-67r/nagi/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nagi-hq/nagi/main/setup.sh | bash
 ```
 
 It clones nagi to `~/nagi` and opens the setup menu. Every row shows its current value; open one to change it, then **Start installation**:
@@ -167,7 +167,7 @@ The whole desktop is tuned to the snow one. Nagi is a COSMIC theme pulled from i
 
 Both live in `themes/cosmic/`. Import `Nagi.ron` in **Settings → Desktop → Appearance**, and `nagi-term.ron` in COSMIC Terminal's settings, if you ever want them back after a change. VS Code and Antigravity get the matching Nagi theme from their extension stores (the installer does this). Zed gets Nagi and Nagi Asa in `~/.config/zed/themes`; pick one with `theme selector: toggle`.
 
-The colors come from **[nagi-theme](https://github.com/adarsh-67r/nagi-theme)**, the standalone Nagi color scheme with ports for other apps.
+The colors come from **[nagi-theme](https://github.com/nagi-hq/nagi-theme)**, the standalone Nagi color scheme with ports for other apps.
 
 <br>
 
@@ -264,7 +264,7 @@ nagi is my setup, but it adapts. Fork it, clone your fork to `~/nagi`, and chang
 | Your packages | Edit the lists in `packages/`. `./install.sh save` tells you what's installed but not listed |
 | Configs | Change them live, then `./install.sh save` copies them into `dotfiles/` |
 | Wallpapers | Drop images into `wallpapers/`, set one in COSMIC, then `./install.sh save` |
-| Theme | Change it in **Settings → Desktop → Appearance**, then `./install.sh save`. Palette changes belong in [nagi-theme](https://github.com/adarsh-67r/nagi-theme); pull them in with `dev/sync-theme` |
+| Theme | Change it in **Settings → Desktop → Appearance**, then `./install.sh save`. Palette changes belong in [nagi-theme](https://github.com/nagi-hq/nagi-theme); pull them in with `dev/sync-theme` |
 
 Check with `git diff`, commit and push. Every machine running your fork picks it up with `nagi-update`.
 

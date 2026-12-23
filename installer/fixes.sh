@@ -3,7 +3,7 @@
 # A fix is a tar of files that replace those in /usr/share/nagi, in memory only, plus FIX.txt saying what it fixes.
 # Keep this file small: it is the one part a fix can't repair.
 
-FIXES_URL=https://raw.githubusercontent.com/adarsh-67r/nagi/main/fixes
+FIXES_URL=https://raw.githubusercontent.com/nagi-hq/nagi/main/fixes
 
 # fetch_fix <base url> <iso version> <signers file> <empty folder>: leaves a verified fix.tar.gz in the folder.
 # Returns 1 when there is no fix (or no connection), 2 when there is one that must not be trusted.

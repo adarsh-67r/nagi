@@ -4,7 +4,7 @@
 
 iso_name="nagi"
 iso_label="NAGI_$(date +%Y%m)"
-iso_publisher="nagi <https://github.com/adarsh-67r/nagi>"
+iso_publisher="nagi <https://github.com/nagi-hq/nagi>"
 iso_application="nagi live"
 iso_version="$(date +%Y.%m.%d)"
 install_dir="nagi"
