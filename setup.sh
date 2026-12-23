@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-line nagi install:  curl -fsSL https://raw.githubusercontent.com/adarsh-67r/nagi/main/setup.sh | bash
+# One-line nagi install:  curl -fsSL https://raw.githubusercontent.com/nagi-hq/nagi/main/setup.sh | bash
 # Clones nagi to ~/nagi (or updates it) and runs install.sh; extra args pass through (… | bash -s -- --all).
 set -euo pipefail
 
@@ -10,7 +10,7 @@ main() {
   if [[ -d $dir/.git ]]; then
     git -C "$dir" pull --ff-only
   else
-    git clone https://github.com/adarsh-67r/nagi "$dir"
+    git clone https://github.com/nagi-hq/nagi "$dir"
   fi
   # stdin is this script when piped from curl; the menu and CachyOS's repo script need the keyboard.
   exec "$dir/install.sh" "$@" </dev/tty
